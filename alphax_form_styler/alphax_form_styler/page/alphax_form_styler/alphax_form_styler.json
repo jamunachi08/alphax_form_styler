@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "creation": "2024-01-01 00:00:00",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "octicon octicon-paintbrush",
+ "idx": 0,
+ "modified": "2026-05-26 01:54:50.371371",
+ "modified_by": "Administrator",
+ "module": "AlphaX Form Styler",
+ "name": "alphax-form-styler",
+ "owner": "Administrator",
+ "page_name": "alphax-form-styler",
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "AlphaX Form Styler"
+}

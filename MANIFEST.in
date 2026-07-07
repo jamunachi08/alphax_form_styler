@@ -1,0 +1,4 @@
+include requirements.txt
+recursive-include alphax_form_styler/templates *
+recursive-include alphax_form_styler/public *
+recursive-include alphax_form_styler/alphax_form_styler *

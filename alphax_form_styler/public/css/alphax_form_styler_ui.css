@@ -1,0 +1,719 @@
+/*  Authors: Raisul Islam
+ * Date: May 2026
+ * Description: CSS styles for AlphaX Form Styler UI components, including sidebar, editor, hover effect cards, and CSS preview. Uses CSS variables for theming and responsive design.
+ * License: MIT
+ */
+
+/* Layout */
+.fs-layout {
+    display: flex;
+    height: calc(100vh - 120px);
+    min-height: 500px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.fs-styled-layout {
+    border-radius: 10px !important;
+}
+
+/* ── Sidebar  */
+.fs-sidebar {
+    width: 280px;
+    min-width: 240px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    background: var(--subtle-fg);
+}
+
+.fs-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fs-sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--heading-color);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.fs-search-wrap {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fs-search {
+    font-size: 12px !important;
+}
+
+.fs-rule-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0;
+}
+
+.fs-empty-state {
+    padding: 24px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+}
+
+.fs-rule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    gap: 8px;
+}
+
+.fs-rule-item:hover {
+    background: var(--fg-color);
+}
+
+.fs-rule-item.active {
+    background: var(--fg-color);
+    border-left-color: var(--primary);
+}
+
+.fs-rule-item-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.fs-rule-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.fs-rule-dot.active   { background: var(--green-500, #22c55e); }
+.fs-rule-dot.inactive { background: var(--gray-400, #9ca3af); }
+
+.fs-rule-badges {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.fs-badge {
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.fs-badge.hover { background: var(--blue-100, rgba(79,70,229,0.15)); color: var(--blue-500, #4f46e5); }
+.fs-badge.dim   { background: var(--green-100, rgba(22,163,74,0.15)); color: var(--green-600, #16a34a); }
+.fs-badge.color { background: var(--orange-100, rgba(234,88,12,0.15)); color: var(--orange-500, #ea580c); }
+
+/* ── Editor ──────────────────────────────────────────────────────────────── */
+.fs-editor {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--card-bg);
+}
+
+.fs-editor-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 10px;
+    color: var(--text-muted);
+}
+
+.fs-placeholder-icon { font-size: 48px; }
+.fs-placeholder-title { font-size: 20px; font-weight: 600; color: var(--heading-color); }
+.fs-placeholder-sub   { font-size: 14px; margin-bottom: 8px; }
+
+.fs-editor-inner {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Editor header */
+.fs-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.fs-rule-name-input {
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: var(--heading-color);
+    outline: none;
+    width: 550px;
+    padding: 0 5px;
+}
+
+.fs-rule-name-input::placeholder { color: var(--text-muted); font-weight: 400; }
+.fs-rule-name-input:focus { border-bottom: 2px solid var(--primary); }
+
+.fs-editor-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fs-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Editor body */
+.fs-editor-body {
+    padding: 0 24px 32px;
+    flex: 1;
+}
+
+/* Sections */
+.fs-section {
+    margin-top: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fs-section:last-child { border-bottom: none; }
+
+.fs-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+/* Grids */
+.fs-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.fs-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 900px) {
+    .fs-grid-2, .fs-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* Field groups */
+.fs-field-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Color picker */
+.fs-color-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fs-color-picker {
+    width: 36px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 2px;
+    cursor: pointer;
+    background: none;
+    flex-shrink: 0;
+}
+
+.fs-color-text { flex: 1; font-family: monospace; font-size: 12px !important; }
+
+.fs-clear-color {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 4px;
+    line-height: 1;
+    border-radius: 3px;
+}
+
+.fs-clear-color:hover { background: var(--red-100, #fee2e2); color: var(--red-500, #ef4444); }
+
+/* ── Hover Effect Cards ─────────────────────────────────────────────────── */
+.fs-hover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .fs-hover-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.fs-hover-card {
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 16px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    background: var(--fg-color);
+}
+
+.fs-hover-card:hover {
+    border-color: var(--primary-light, #a5b4fc);
+    background: var(--card-bg);
+}
+
+.fs-hover-card.selected {
+    border-color: var(--primary);
+    background: var(--fg-color);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb, 100, 130, 255), 0.15);
+}
+
+.fs-hover-icon { font-size: 24px; margin-bottom: 6px; }
+
+.fs-hover-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--heading-color);
+    margin-bottom: 3px;
+}
+
+.fs-hover-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+/* Mini hover preview inside each card */
+.fs-hover-preview {
+    margin-top: 8px;
+}
+
+.fs-mock-input {
+    background: var(--control-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: all 0.22s ease;
+    text-align: left;
+}
+
+/* Hover effect previews (live demo inside cards) */
+.fs-hover-preview-highlight:hover .fs-mock-input {
+    background: var(--blue-50, rgba(59,130,246,0.12)) !important;
+}
+
+
+.fs-hover-preview-lift:hover .fs-mock-input {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35) !important; /* higher alpha works for both */
+    transform: translateY(-1px);
+}
+
+.fs-hover-preview-glow:hover .fs-mock-input {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(100,130,255,0.22) !important;
+}
+
+/* ── CSS Preview ──────────────────────────────────────────────────────────── */
+.fs-css-preview {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 16px;
+    border-radius: var(--border-radius-lg);
+    font-family: "Fira Code", "JetBrains Mono", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 0;
+}
+
+/* ── New Rule button in sidebar header ───────────────────────────────────── */
+.fs-new-btn {
+    font-size: 11px !important;
+    padding: 3px 10px !important;
+    white-space: nowrap;
+}
+
+/* ── Page wrapper ────────────────────────────────────────────────────────── */
+.fs-page-wrapper {
+    padding: 0;
+}
+
+/* ── Field picker (doctype fields) ───────────────────────────────────────── */
+.fs-field-picker {
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background: var(--fg-color);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.fs-field-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--subtle-fg);
+}
+
+.fs-field-picker-head label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fs-field-picker-group {
+    padding: 8px 12px 4px;
+}
+
+.fs-field-picker-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.fs-field-picker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fs-field-picker-item input {
+    margin: 0;
+}
+
+.fs-field-picker-empty {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Scope: Link + MultiSelectList controls */
+.fs-scope-controls .frappe-control {
+    margin-bottom: 0;
+}
+
+.fs-target-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.fs-target-loading.hide {
+    display: none;
+}
+
+/* ── Drag resize panel ───────────────────────────────────────────────────── */
+.fs-resize-panel {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .fs-resize-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fs-resize-stage {
+    border: 1px dashed var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background: var(--subtle-fg);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.fs-resize-box {
+    position: relative;
+    background: var(--card-bg);
+    border: 2px solid var(--text-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm, 0 4px 20px rgba(0,0,0,0.25));
+    min-width: 80px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.fs-resize-box-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    pointer-events: none;
+    user-select: none;
+    padding: 8px;
+    text-align: center;
+}
+
+.fs-resize-handle {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 14px;
+    height: 14px;
+    background: var(--primary);
+    border: 2px solid var(--card-bg);
+    border-radius: 2px;
+    cursor: se-resize;
+    /* Outline provides contrast regardless of --card-bg value */
+    outline: 1px solid var(--primary-dark, var(--primary));
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.fs-resize-sliders label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    margin-top: 10px;
+}
+
+.fs-resize-sliders label:first-child {
+    margin-top: 0;
+}
+
+.fs-resize-sliders input[type="range"] {
+    width: 100%;
+}
+
+.fs-resize-value {
+    font-size: 12px;
+    font-family: monospace;
+    color: var(--text-color);
+    margin-top: 2px;
+}
+
+.fs-resize-unit {
+    margin-top: 12px;
+}
+
+.fs-resize-panel {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+}
+
+.fs-resize-stage {
+    flex: 1;          /* Take up remaining space smoothly */
+    min-width: 0;    
+    overflow: auto;   
+    background: #f5f5f5; 
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+}
+
+.fs-resize-sliders {
+    flex: 0 0 300px;  
+    max-width: 300px;
+    min-width: 100px;
+    width: 100%;
+}
+
+/* Responsive tweak for small mobile viewports */
+@media (max-width: 600px) {
+    .fs-resize-panel {
+        flex-direction: column;
+    }
+    .fs-resize-sliders {
+        flex: 1 1 auto;
+        max-width: 100%;
+    }
+}
+
+/* ── Sidebar Structural Setup ──────────────────────────────────────────── */
+.fs-sidebar {
+    position: relative; /* CRITICAL: Acts as the anchor point for the absolute resizer bar */
+    width: 280px;
+    min-width: 240px;
+    border-right: 1px solid var(--border-color, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    background: var(--subtle-fg, #fafafa);
+    transition: width 0.2s ease, min-width 0.2s ease;
+}
+
+/* Kills animation lag instantly during active pointer tracking */
+.fs-sidebar.is-resizing {
+    transition: none !important;
+}
+
+/* ── THE DRAG HANDLE (Fixes the missing mouse cursor) ─────────────────── */
+.fs-sidebar-resizer {
+    position: absolute;
+    top: 0;
+    right: -4px;          /* Centers click path directly over the border stroke */
+    width: 8px;           /* Generous hover zone makes grabbing easy */
+    height: 100%;
+    cursor: col-resize;   /* Forces the horizontal resizing mouse cursor */
+    z-index: 50;          /* Floating above all lists and scrollbars */
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+/* Subtly highlights the edge with a blue strip when hovered or dragged */
+.fs-sidebar-resizer:hover,
+.fs-sidebar-resizer.is-dragging {
+    background: rgba(27, 102, 236, 0.3) !important; 
+}
+
+/* ── Collapsed Logic ───────────────────────────────────────────────────── */
+.fs-sidebar.collapsed {
+    width: 0px !important;
+    min-width: 0px !important;
+    max-width: 0px !important;
+    border-right: none !important;
+}
+
+/* Keep internal structures from overflowing when width hits 0px */
+.fs-sidebar.collapsed .fs-search-wrap,
+.fs-sidebar.collapsed .fs-rule-list,
+.fs-sidebar.collapsed .fs-sidebar-resizer,
+.fs-sidebar.collapsed .fs-sidebar-title,
+.fs-sidebar.collapsed .fs-sidebar-header > .fs-new-btn {
+    display: none !important;
+}
+
+/* Keeps the header alive solely to house the floating collapse trigger */
+.fs-sidebar.collapsed .fs-sidebar-header {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    z-index: 110;
+    padding: 0;
+    border: none;
+    width: auto;
+}
+
+.fs-sidebar.collapsed #fs-sidebar-collapse {
+    background: transparent;
+    border-left: none;
+    opacity: 0.7;
+    padding: 5px 5px;
+    cursor: pointer;
+    width: 40px;
+    display: flex;
+}
+
+.fs-rule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    width: 100%;
+    min-width: 0; /* Unlocks sub-container width compression inside Flexbox */
+    box-sizing: border-box;
+}
+
+.fs-rule-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.fs-rule-item-left > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.fs-rule-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color, #1f2937);
+    white-space: nowrap;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.fs-rule-meta {
+    font-size: 11px;
+    color: var(--text-muted, #6b7280);
+    margin-top: 2px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.fs-rule-badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0; 
+    margin-left: 8px;
+}
